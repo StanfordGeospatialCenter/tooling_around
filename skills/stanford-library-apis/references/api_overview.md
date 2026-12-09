@@ -109,16 +109,18 @@ Examples:
 - All libraries: `https://library-hours.stanford.edu/libraries.json`
 - One library: `https://library-hours.stanford.edu/libraries/green.json`
 - One library one location: `https://library-hours.stanford.edu/libraries/green/locations/information-center.json`
-- Date range: `https://library-hours.stanford.edu/libraries/green.json?from=2019-08-01&to=2019-08-07`
+- Date range: `https://library-hours.stanford.edu/libraries/green.json?from=2025-12-01&to=2025-12-07`
 
-If no dates provided, returns current calendar week. If only `from` provided, returns single day.
+If no dates provided, returns current calendar week. If only `from` provided, returns single day. Dates a few years back return HTTP 400 (the upstream docs' `from=2019-08-01` example does), so use recent dates.
 
 #### Legacy API (Deprecated)
-Base URL: `https://library-hours.stanford.edu/api/v1`
+Base URL: `https://library-hours.stanford.edu`
 ```
 GET /api/v1/library/{library_id}/location/{location_id}/hours/for/{when}
 ```
 `when` = `today` or ISO date.
+
+Example: `https://library-hours.stanford.edu/api/v1/library/green/location/information-center/hours/for/today`
 
 ### 5. PURL
 Base URL: `https://purl.stanford.edu`
